@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkluxoep_notes)?globalThis.webpackChunkluxoep_notes:globalThis.webpackChunkluxoep_notes=[]).push([[8947],{6600(e){e.exports=JSON.parse('{"authors":[{"name":"luxoep","url":"https://github.com/luxoep","imageURL":"/img/logo.svg","key":"luxoep","page":null,"count":1}]}')}}]);
