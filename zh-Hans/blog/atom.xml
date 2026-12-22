@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <id>https://luxoep.github.io/zh-Hans/blog</id>
+    <title>Jerry · Developer Notes Blog</title>
+    <updated>2026-12-22T00:00:00.000Z</updated>
+    <generator>https://github.com/jpmonette/feed</generator>
+    <link rel="alternate" href="https://luxoep.github.io/zh-Hans/blog"/>
+    <subtitle>Jerry · Developer Notes Blog</subtitle>
+    <icon>https://luxoep.github.io/zh-Hans/img/logo.svg</icon>
+    <entry>
+        <title type="html"><![CDATA[从控制台的一笔折扣到桌面窗口]]></title>
+        <id>https://luxoep.github.io/zh-Hans/blog/csharp-and-the-desktop</id>
+        <link href="https://luxoep.github.io/zh-Hans/blog/csharp-and-the-desktop"/>
+        <updated>2026-12-22T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[我的 C# 笔记里有一道买西瓜的练习。输入斤数，按条件取单价，最后输出总价。后来再翻这段代码，我最在意的反倒是刚好到折扣临界值的那一次输入。]]></summary>
+        <content type="html"><![CDATA[<p>我的 C# 笔记里有一道买西瓜的练习。输入斤数，按条件取单价，最后输出总价。后来再翻这段代码，我最在意的反倒是刚好到折扣临界值的那一次输入。</p>
+<p>我留下了几种循环写法。换成 while 或 do while，算钱的公式没有变化，变化的是什么时候读下一次输入，什么情况下退出。把计算单独放进方法以后，拿临界值前后的几个数就能验证单价，不用每次重新输入一遍。</p>
+<p>整理 WinUI 3 的绑定时，我又想到了这道题。页面负责输入，视图模型保存斤数和金额。斤数变化后，显示总价的属性也得收到通知。控制台里一行打印就能看见的结果，换成窗口，还要把这次变化传到界面上。</p>
+<p><a class="" href="https://luxoep.github.io/zh-Hans/docs/csharp/practice">折扣与循环</a> · <a class="" href="https://luxoep.github.io/zh-Hans/docs/desktop/winui-binding">WinUI 3 数据绑定</a></p>]]></content>
+        <author>
+            <name>Jerry</name>
+            <uri>https://github.com/luxoep</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[发布笔记里，最后一行曾经是 dotnet publish]]></title>
+        <id>https://luxoep.github.io/zh-Hans/blog/publishing-a-web-api</id>
+        <link href="https://luxoep.github.io/zh-Hans/blog/publishing-a-web-api"/>
+        <updated>2026-12-22T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[以前翻部署笔记，最容易找到的是生成发布目录的那条命令。现在我的 IIS 笔记里，替换目录前后那几步占的篇幅更长。]]></summary>
+        <content type="html"><![CDATA[<p>以前翻部署笔记，最容易找到的是生成发布目录的那条命令。现在我的 IIS 笔记里，替换目录前后那几步占的篇幅更长。</p>
+<p>Controller 在 Swagger 里有返回，发布后的 React 页面却可能访问不到它。开发时的 Vite 代理不会一起打包进 dist。我把浏览器实际请求的地址和 IIS 应用路径写在一起，再看响应体到底是 JSON 还是首页。</p>
+<p>加上 Windows 登录，又多了一组要放在一起看的请求。跨域时先看预检，再看携带凭据的请求。OPTIONS 成功只说明浏览器可以继续，用户身份要看后面的接口。</p>
+<p>现在笔记末尾还留着上一版的恢复步骤。旧文件放在哪里，用什么方式停站，恢复以后调用哪个接口确认服务正常，这些都和发布命令记在同一处。</p>
+<p><a class="" href="https://luxoep.github.io/zh-Hans/docs/deploy/publish">IIS 发布</a> · <a class="" href="https://luxoep.github.io/zh-Hans/docs/auth/windows-cors">Windows 登录</a> · <a class="" href="https://luxoep.github.io/zh-Hans/docs/deploy/iis-update">停站与回滚</a></p>]]></content>
+        <author>
+            <name>Jerry</name>
+            <uri>https://github.com/luxoep</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[同一张表格，写了两种状态]]></title>
+        <id>https://luxoep.github.io/zh-Hans/blog/tables-and-state</id>
+        <link href="https://luxoep.github.io/zh-Hans/blog/tables-and-state"/>
+        <updated>2026-12-22T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[以前写 jQuery 表格，表头放一个全选框。全选以后把每一行都勾上很容易。真正容易漏掉的是，勾了一部分之后又删掉一条已选记录，表头应该显示什么状态。]]></summary>
+        <content type="html"><![CDATA[<p>以前写 jQuery 表格，表头放一个全选框。全选以后把每一行都勾上很容易。真正容易漏掉的是，勾了一部分之后又删掉一条已选记录，表头应该显示什么状态。</p>
+<p>我把统计行数和更新表头放在同一个函数里。后来新增的行也要响应点击，于是把事件绑定在表格上。事件委托这几个字，和动态加一行数据放在一起就好记多了。</p>
+<p>换成 React，我又回到了这张表格。选中的是一组 ID，表头状态由当前可见的行算出来。半选标记还有一点特别，indeterminate 是 DOM 属性，最后还是要通过 ref 设置。</p>
+<p>两个版本的代码放在一起，有件事始终需要先定下来。全选的范围是当前页，还是这次查询的所有记录。翻页以后，这两种做法差别很大。</p>
+<p><a class="" href="https://luxoep.github.io/zh-Hans/docs/front/jquery-patterns">jQuery 复选框联动</a> · <a class="" href="https://luxoep.github.io/zh-Hans/docs/react/forms-project">React 表单和列表</a></p>]]></content>
+        <author>
+            <name>Jerry</name>
+            <uri>https://github.com/luxoep</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[从一次浏览器请求开始排错]]></title>
+        <id>https://luxoep.github.io/zh-Hans/blog/My-Web-Development</id>
+        <link href="https://luxoep.github.io/zh-Hans/blog/My-Web-Development"/>
+        <updated>2024-05-02T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[前端提示“请求失败”，我习惯先看浏览器的 Network 面板。一个 GET 请求走到了哪里，往往比错误弹窗更有用。]]></summary>
+        <content type="html"><![CDATA[<p>前端提示“请求失败”，我习惯先看浏览器的 Network 面板。一个 GET 请求走到了哪里，往往比错误弹窗更有用。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="先看响应体">先看响应体<a href="https://luxoep.github.io/zh-Hans/blog/My-Web-Development#%E5%85%88%E7%9C%8B%E5%93%8D%E5%BA%94%E4%BD%93" class="hash-link" aria-label="先看响应体的直接链接" title="先看响应体的直接链接" translate="no">​</a></h2>
+<p>接口应该返回 JSON，却报 <code>Unexpected token '&lt;'</code>。打开 Response，第一行如果是 <code>&lt;!doctype html&gt;</code>，就检查请求路径和前端回退规则。返回 200 也可能拿到了首页。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="再看两次请求的区别">再看两次请求的区别<a href="https://luxoep.github.io/zh-Hans/blog/My-Web-Development#%E5%86%8D%E7%9C%8B%E4%B8%A4%E6%AC%A1%E8%AF%B7%E6%B1%82%E7%9A%84%E5%8C%BA%E5%88%AB" class="hash-link" aria-label="再看两次请求的区别的直接链接" title="再看两次请求的区别的直接链接" translate="no">​</a></h2>
+<p>本地 Vite 的代理只在开发服务器里工作。发布后，浏览器会把相对路径发到当前站点。先确认 IIS 中的 <code>/api</code> 应用确实存在，再看后端日志。跨域时还要看 OPTIONS 是否先被拒绝。</p>
+<p>最后把验证步骤写成<a class="" href="https://luxoep.github.io/zh-Hans/docs/quick/release">发布清单</a>，下次部署就能逐项复用。</p>]]></content>
+        <author>
+            <name>Jerry</name>
+            <uri>https://github.com/luxoep</uri>
+        </author>
+    </entry>
+</feed>

@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkluxoep_notes)?globalThis.webpackChunkluxoep_notes:globalThis.webpackChunkluxoep_notes=[]).push([[1903],{1912(o){o.exports=JSON.parse('{"blogBasePath":"/blog","blogTitle":"Development journal","authorsListPath":"/blog/authors"}')}}]);
