@@ -2,11 +2,39 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://luxoep.github.io/zh-Hans/blog</id>
     <title>Jerry · Developer Notes Blog</title>
-    <updated>2026-12-22T00:00:00.000Z</updated>
+    <updated>2026-12-24T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://luxoep.github.io/zh-Hans/blog"/>
     <subtitle>Jerry · Developer Notes Blog</subtitle>
     <icon>https://luxoep.github.io/zh-Hans/img/logo.svg</icon>
+    <entry>
+        <title type="html"><![CDATA[从 HTML 到现在，我还是习惯按一下 F5]]></title>
+        <id>https://luxoep.github.io/zh-Hans/blog/from-html-to-now</id>
+        <link href="https://luxoep.github.io/zh-Hans/blog/from-html-to-now"/>
+        <updated>2026-12-24T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[从手写表格、用 jQuery 加一行，到用 React、C# Web API 和 SQL Server 做学生管理。我把同一道练习留了好几个版本。]]></summary>
+        <content type="html"><![CDATA[<p>刚学 HTML 的时候，我在编辑器里改几行代码，按 <code>Ctrl + S</code>，切到浏览器，再按 <code>F5</code>。那时候最盼着刷新以后，页面能跟刚才不一样。</p>
+<p>现在写完一个编辑功能，点了“保存”，我还是习惯再按一下 <code>F5</code>。这回倒希望刷新前后一个字都别变。</p>
+<p>最早写表格，每一行都是我自己敲的。表头占两行，左边一个“模块”，右边一个“数量”，底下再分“已完成”和“待完成”。写到第二行，我很容易顺手多写一个 <code>&lt;th&gt;</code>。等浏览器右边多出来一格，才想起左边那个“模块”已经占了两行。学了 CSS，又嫌表格的边框是双线，合成一条以后，又去调单元格的内边距。就这么一张表，能来来回回刷好多遍。</p>
+<p>后来学 JavaScript、jQuery，我把 <code>&lt;tbody&gt;</code> 里的内容全删了，留了个空表格。上面放一个输入框，填个名字，回车，下面就多一行，名字旁边还有个“删除”按钮。我挺喜欢这个练习。以前想多加一个人，得切回去改 HTML，这次手都不用离开键盘，连着敲几个名字就行。</p>
+<p>一刷新，刚才敲的名字也全没了。</p>
+<p>学 C# 的时候，我有个习惯，同一道题喜欢换几种写法，写完也舍不得把前面那份删掉。到现在，买西瓜算折扣那道题的几个循环版本都还在。后来写学生管理，我又给自己留了两份。</p>
+<p>我比较习惯用带 Controller 和 Swagger 的 Web API。最初那份把学生信息存在 <code>StudentStore</code> 里。我在 Swagger 里加一个学生，回到网页一刷新，名字出来了。再把 Web API 关掉，重新启动，刚加的人又没了。这回我连网页都没关。</p>
+<p>接上 SQL Server 以后，我又把刚才那几步做了一遍。关掉接口，启动，刷新。看到那个名字还在，我才接着往下写。</p>
+<p>最近用 React 和 RTK Query 整理这份练习，花了些时间在第六个学生身上。</p>
+<p>一页显示五条，第六条刚好单独占一页。把它删掉，列表回到第一页，五条数据都在。到这里看着都对。再加一个人，页面却自己跳回了第二页。</p>
+<p>翻开浏览器里的请求记录，明明页面上写着第一页，发出去的还是 <code>page=2</code>。刚才删完只剩一页，接口把第一页的数据返回来了，React 里记着的页码还停在第二页。等第六个人一加回来，第二页又有了，那个没改过来的 <code>2</code> 也就藏不住了。后来我把查询用的页码也跟着返回结果一起改了。</p>
+<p>所以现在翻我的笔记，能看到有些地方连“删完再加一条”这种小事都写了进去。只记一句“修复分页问题”，过段时间我自己再看，多半只会试到删除那一步。</p>
+<p>部署到 IIS 也是一样。我熟悉的 Windows 登录配置就那几行，<code>AddNegotiate()</code>，再设一下默认授权策略。隔一阵子重新部署，我翻得最多的反倒是旁边那几句，IIS 里勾了哪几项，前端请求有没有带凭据，更新文件之前怎么把站点停下来。</p>
+<p>我把这些东西放到自己的网站上，图的就是下次好找。原来能跑的代码留在原处，后来改了哪里，就挨着它写。哪天只想试一下接口，打开内存版就能跑，也用不着先配一遍数据库。</p>
+<p>写到这里，我又翻了一下最早那个 jQuery 练习。<code>&lt;tbody&gt;</code> 里还是空的。</p>
+<p>要是现在打开它，我大概还是会先敲个名字，按回车。多加几个，凑够六个。</p>
+<p><a class="" href="https://luxoep.github.io/zh-Hans/docs/front/html">HTML 表格</a> · <a class="" href="https://luxoep.github.io/zh-Hans/docs/front/jquery-patterns">jQuery 动态表格</a> · <a class="" href="https://luxoep.github.io/zh-Hans/docs/api/full-lab">学生管理的两个版本</a> · <a class="" href="https://luxoep.github.io/zh-Hans/docs/deploy/publish">IIS 发布</a></p>]]></content>
+        <author>
+            <name>Jerry</name>
+            <uri>https://github.com/luxoep</uri>
+        </author>
+    </entry>
     <entry>
         <title type="html"><![CDATA[从控制台的一笔折扣到桌面窗口]]></title>
         <id>https://luxoep.github.io/zh-Hans/blog/csharp-and-the-desktop</id>

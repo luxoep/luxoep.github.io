@@ -4,10 +4,34 @@
         <title>Jerry · Developer Notes Blog</title>
         <link>https://luxoep.github.io/blog</link>
         <description>Jerry · Developer Notes Blog</description>
-        <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[I still press F5]]></title>
+            <link>https://luxoep.github.io/blog/from-html-to-now</link>
+            <guid>https://luxoep.github.io/blog/from-html-to-now</guid>
+            <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[From typing out table rows in HTML to a student list built with React, ASP.NET Core and SQL Server, I’ve kept several versions of the same exercise.]]></description>
+            <content:encoded><![CDATA[<p>When I was learning HTML, I’d change a few lines, press <code>Ctrl + S</code>, switch to the browser and hit <code>F5</code>. The best part was seeing something change.</p>
+<p>These days, after I’ve finished wiring up an edit form, I click Save and hit <code>F5</code> out of habit. This time I’m hoping everything stays exactly as I left it.</p>
+<p>I used to type out every row of a table. One of my exercises had a two-row header. “Module” took up both rows on the left. On the right, “Count” split into “Done” and “Pending.” I’d get to the second row and type one <code>&lt;th&gt;</code> too many. It took a stray cell sticking out on the right to remind me that “Module” was already taking up a spot on the left. Then I learned enough CSS to turn the double borders into single lines and spent another few refreshes getting the padding right.</p>
+<p>When I got to JavaScript and jQuery, I emptied out the <code>&lt;tbody&gt;</code>. Above the empty table I put a text box. I could type a name, press Enter and get a new row with a Delete button next to the name. I loved that little exercise. Adding someone used to mean switching back to the editor. Now I could type in a whole list without taking my hands off the keyboard.</p>
+<p>One refresh and all the names were gone.</p>
+<p>When I was learning C#, I liked trying a few different ways to solve the same problem. I could never quite bring myself to delete the earlier attempts. I still have several versions of a loop that works out a discount on watermelon. I ended up keeping two versions of my student list, too.</p>
+<p>I’m most at home with an ASP.NET Core Web API project that comes with controllers and Swagger. In my first version, a <code>StudentStore</code> held the students in memory. I added a student in Swagger, switched back to the page and hit refresh. There was the name. I stopped the API, started it up again and refreshed. Gone. I hadn’t even closed the browser tab.</p>
+<p>After I hooked up SQL Server, I did the whole thing again. Stop the API, start it up, refresh. Once I saw the name was still there, I went back to writing code.</p>
+<p>Recently, while working on the React and RTK Query version, I spent a surprising amount of time on student number six.</p>
+<p>With five students per page, the sixth had a page all to themselves. I deleted that row. The list went back to page one, with all five remaining students accounted for. Everything looked fine. Then I added someone and found myself back on page two.</p>
+<p>The page said one, but there in the browser’s Network tab was a request for <code>page=2</code>. With only one page left after the deletion, the API had sent back page one. React still had two in the query parameters. As soon as I added a sixth student, page two existed again. I changed the query to pick up the page number the API actually returned.</p>
+<p>That’s how a detail as small as “add another row after deleting the last one” ends up in my notes. If I’d just written “fixed pagination,” I know exactly where I’d stop testing the next time.</p>
+<p>It’s much the same with IIS. The few lines I use for Windows authentication feel familiar. There’s <code>AddNegotiate()</code> and the fallback authorization policy. When it’s been a while between deployments, I look up the notes beside the code to see which boxes I checked in IIS, whether the browser sent credentials with the request and how I stopped the site before replacing the files.</p>
+<p>I keep this site so I can find these things again. I leave the working code where it is and put the changes right next to it. Some days I just want to try an endpoint, and there’s the in-memory version, ready to run without setting up a database.</p>
+<p>I went back to that old jQuery exercise while writing this. The <code>&lt;tbody&gt;</code> is still empty.</p>
+<p>If I opened it now, I’d probably type a name and press Enter. Then I’d keep going until I had six.</p>
+<p><a class="" href="https://luxoep.github.io/docs/front/html">HTML tables</a> · <a class="" href="https://luxoep.github.io/docs/front/jquery-patterns">Dynamic rows in jQuery</a> · <a class="" href="https://luxoep.github.io/docs/api/full-lab">Both versions of the student list</a> · <a class="" href="https://luxoep.github.io/docs/deploy/publish">Publishing to IIS</a></p>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[From a console exercise to a desktop window]]></title>
             <link>https://luxoep.github.io/blog/csharp-and-the-desktop</link>
